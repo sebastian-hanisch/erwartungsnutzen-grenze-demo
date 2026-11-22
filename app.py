@@ -1,7 +1,7 @@
 """Wo der Erwartungsnutzen endet - interaktive Konzept-Demo
 Sebastian Hanisch - Operations Research und Machine Learning
 
-Zwei bekannte Antwortmuster (Allais-Paar, Ellsberg-Urne) und was ein Wahlmuster beweist: Zeilensumme in Brüchen, Messerschneide der Struktur, Antwortrauschen,
+Zwei bekannte Antwortmuster (Allais-Paradoxon, Ellsberg-Urne) und was ein Wahlmuster beweist: Zeilensumme in Brüchen, Messerschneide der Struktur, Antwortrauschen,
 Gewichtungsfunktion als Gegenprobe, Prior-Mengen. Die Beträge der Kapazitätsvariante sind ausgedacht (Modell, kein Fall).
 
 Lauffähig mit: streamlit run app.py
@@ -90,7 +90,7 @@ with st.container(key="kopf"):
 st.markdown(
     """
 Wer unter Unsicherheit wählt, rechnet oft mit einem **Erwartungsnutzen**: eine Nutzenfunktion über Ergebnisse und eine einzige Wahrscheinlichkeitsverteilung. Diese Demo prüft, wo das für **zwei bekannte Antwortmuster** nicht mehr geht:
-das **Allais-Paar** (zwei Fragen mit gemeinsamer Konsequenz) und die **Ellsberg-Urne** (eine unbekannte Wahrscheinlichkeit). Die Unmöglichkeit ist eine **Rechnung in Brüchen**, keine Meinung; die Falle ist, aus dem Muster auf „Menschen irren“
+das **Allais-Paradoxon** (zwei Fragen mit gemeinsamer Konsequenz) und die **Ellsberg-Urne** (eine unbekannte Wahrscheinlichkeit). Die Unmöglichkeit ist eine **Rechnung in Brüchen**, keine Meinung; die Falle ist, aus dem Muster auf „Menschen irren“
 oder „Erwartungsnutzen ist widerlegt“ zu schließen.
 
 Das Beispiel ist ein **Modell**: die Beträge der Kapazitätsvariante (−100, 190 und 200 GE) sind **ausgedacht**, kein Fall. Zahlen über Menschen kommen nur als Beispielwerte aus einem Quellenbericht vor und sind keine eigene Messung.
@@ -102,7 +102,7 @@ Weiter unten: der Abschnitt **🔬 Experimente**, **🚧 Wo die Annahmen enden**
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Stellen Sie sich zwei Entscheidungen vor, jede mit zwei Angeboten, die für jeden möglichen Ausgang einen Betrag und eine Wahrscheinlichkeit nennen. Wer in der ersten Frage das sichere Angebot nimmt und in der zweiten das mit dem höheren Betrag, antwortet auf eine Weise, die vernünftig klingt. Die Demo rechnet nach, dass dieses Antwortpaar zu **keiner** Bewertung passt, die jedem Betrag einen Nutzen gibt und diese Nutzen mit ihren Wahrscheinlichkeiten gewichtet: Die beiden Ungleichungen heben sich auf. Das ist eine Rechnung in diesem Modell mit ausgedachten Beträgen. Sie sagt nicht, wie oft Menschen so antworten, und sie beweist nicht, dass Menschen irren. Die Demo zeigt außerdem, wie genau die Zahlen stimmen müssen, was Antwortfehler und verzerrte Wahrscheinlichkeiten erklären können und was bei unbekannter Wahrscheinlichkeit gilt.
+Stellen Sie sich zwei Entscheidungen vor, jede mit zwei Angeboten, die für jeden möglichen Ausgang einen Betrag und eine Wahrscheinlichkeit nennen. Wer in der ersten Frage das sichere Angebot nimmt und in der zweiten das mit dem höheren Betrag, antwortet auf eine Weise, die vernünftig klingt. Die Demo rechnet nach, dass dieses Antwortpaar zu **keiner** Bewertung passt, die jedem Betrag einen Nutzen gibt und diese Nutzen mit ihren Wahrscheinlichkeiten gewichtet (Erwartungsnutzen): Die beiden Ungleichungen heben sich auf. Das ist eine Rechnung in diesem Modell mit ausgedachten Beträgen. Sie sagt nicht, wie oft Menschen so antworten, und sie beweist nicht, dass Menschen irren. Die Demo zeigt außerdem, wie genau die Zahlen stimmen müssen, was Antwortfehler und verzerrte Wahrscheinlichkeiten erklären können und was bei unbekannter Wahrscheinlichkeit gilt.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/erwartungsnutzen-grenze-erklaert.html)
         """
@@ -446,7 +446,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/erwartungsnutzen-grenze-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind drei Ergebnisse $x_0 < x_1 < x_2$ (in GE), Wahrscheinlichkeiten $a, b, c \ge 0$ mit $a + b + c = 1$ und eine Nutzenfunktion $u$ (nur monoton). Gesucht ist, ob eine Wahlkombination durch einen Erwartungsnutzen beschrieben werden kann.
+**Lesehilfe.** Gegeben sind drei Ergebnisse $x_0 < x_1 < x_2$ (in GE), Wahrscheinlichkeiten $a, b, c \ge 0$ mit $a + b + c = 1$ und eine Nutzenfunktion $u$ (nur monoton). Gesucht ist, ob ein Wahlmuster durch einen Erwartungsnutzen beschrieben werden kann.
 
 | Symbol | Bedeutung |
 |---|---|
