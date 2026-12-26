@@ -446,7 +446,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/erwartungsnutzen-grenze-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind drei Ergebnisse $x_0 < x_1 < x_2$ (in GE), Wahrscheinlichkeiten $a, b, c \ge 0$ mit $a + b + c = 1$ und eine Nutzenfunktion $u$ (nur monoton). Gesucht ist, ob ein Wahlmuster durch einen Erwartungsnutzen beschrieben werden kann.
+**Lesehilfe.** Gegeben sind drei Ergebnisse $x_0 \le x_1 \le x_2$ mit $x_0 < x_2$ (in GE; bei $x_1 = x_0$ oder $x_1 = x_2$ steht $u_1$ fest), Wahrscheinlichkeiten $a, b, c \ge 0$ mit $a + b + c = 1$ und eine Nutzenfunktion $u$ (nur monoton). Gesucht ist, ob ein Wahlmuster durch einen Erwartungsnutzen beschrieben werden kann.
 
 | Symbol | Bedeutung |
 |---|---|
@@ -467,21 +467,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind drei Ergebnisse $x_0 \le x_1 \le x_2$ mit $x_0 < x_2$ (in GE; bei $x_1 = x_0$ oder $x_1 = x_2$ steht $u_1$ fest), Wahrscheinlichkeiten $a, b, c \ge 0$ mit $a + b + c = 1$ und eine Nutzenfunktion $u$ (nur monoton). Gesucht ist, ob eine Wahlkombination durch einen Erwartungsnutzen beschrieben werden kann.
-
-| Symbol | Bedeutung |
-|---|---|
-| $x_0, x_1, x_2$ | niedrigstes, mittleres, höchstes Ergebnis (GE) |
-| $a, b, c$ | Wahrscheinlichkeit von $x_2$, von $x_0$ in $A$, der gemeinsamen Konsequenz „$x_1$ in $A$“ |
-| $A, B, C, D$ | die vier Lotterien (siehe unten) |
-| $u_i = u(x_i)$ | Nutzen des Ergebnisses $x_i$; normiert $u_0 = 0$, $u_2 = 1$, $t = u_1$ |
-| $q$ | Wahrscheinlichkeit von $x_1$ in $D$ (die exakte Struktur hat $q = 1 - c$) |
-| $\rho$ | Risikotoleranz bei $u(v) = -e^{-v/\rho}$, $\rho_A$ der Wechselpunkt |
-| $d$ | $d = EU(B) - EU(A)$ einer Befragten |
-| $e_1, e_2$ | Antwortfehler mit Median 0 (Streuung $s$, Korrelation $r$) |
-| $w(p), v(x)$ | Gewichtungsfunktion und Wert im rangabhängigen Wert (Form nach Tversky/Kahneman 1992) |
-| $[l, u]$ | Intervall der Priors $p_B$ bzw. $P(\text{hoch})$ |
-
 **Lotterien.** $A = (x_2: a,\; x_1: c,\; x_0: b)$, $B = (x_1 \text{ sicher})$, $C = (x_2: a,\; x_0: b + c)$, $D = (x_1: 1 - c,\; x_0: c)$. Frage 1 wählt zwischen $B$ und $A$, Frage 2 zwischen $C$ und $D$.
 
 **Zeilen im Nutzenvektor.** Mit $EU(L) = \sum_i p_i\, u(x_i)$ gilt

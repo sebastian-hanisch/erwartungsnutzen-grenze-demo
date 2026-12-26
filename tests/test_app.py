@@ -65,3 +65,11 @@ def test_every_preset_click_does_not_raise_and_shows_all_experiments():
         assert not at.exception, (name, [str(e) for e in at.exception])
         titel = " ".join(h.value for h in at.subheader)
         assert all(f"Experiment {i}" in titel for i in range(1, 6)), name
+
+
+def test_lesehilfe_steht_nur_einmal():
+    """Die Lesehilfe (Einleitungssatz und Symboltabelle) kommt aus dem erzeugten Block; im Formelteil steht sie nicht noch einmal."""
+    at = _fresh_app()
+    formeln = next(e for e in at.expander if e.label == "📐 Mathematische Formulierung")
+    assert sum(m.value.count("**Lesehilfe.**") for m in at.markdown) == 1
+    assert sum(m.value.count("| Symbol | Bedeutung |") for m in formeln.markdown) == 1
