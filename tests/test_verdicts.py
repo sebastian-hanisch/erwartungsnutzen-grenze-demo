@@ -62,8 +62,8 @@ def _e3(gleich, summe, uber=0):
 def test_verdict_exp3_gleiches_und_ungleiches_rauschen():
     kind, text = ev.verdict_exp3(_e3(True, 1.0))
     assert kind == "info" and "genau 1" in text and "höchstens 25,0 %" in text and "119/72 = 1,653" in text and "2,4 Standardfehler über 3/2" in text
-    assert "In 0 von 1 000 Wiederholungen mit je 72" in text and "nicht im Original geprüft" in text and "keine Messung an Menschen" in text
-    assert "zweier unabhängiger Stichproben" in text and "mindestens 47/72 = 65,3 %" in text and "61 %" in text
+    assert "In 0 von 1 000 Wiederholungen mit je 72" in text and "Angenommene Beispielwerte" in text and "keine Messung an Menschen" in text
+    assert "zweier unabhängiger Stichproben" in text and "mindestens 47/72 = 65,3 %" in text and "61 %" not in text and "Kahneman" not in text
     kind, text = ev.verdict_exp3(_e3(False, 1.281, 3))
     assert "Ungleiches Rauschen" in text and "1,281" in text and "3/2 die Obergrenze" in text and "Orthantformel" not in text and "In 3 von 1 000" in text
 
@@ -80,7 +80,7 @@ def test_verdict_exp4_nennt_beide_zaehlungen():
     r = {"zaehl": {"BC": 920, "AD": 441, "BD": 118, "AC": 336}, "sr": 832, "sr_in_bc": 832}
     kind, text = ev.verdict_exp4(r)
     assert kind == "info" and "in 920 von 1815 Parameterzellen" in text and "(A, D) in 441" in text and "trifft in 832 Zellen zu, davon liegen 832 in (B, C)-Zellen" in text
-    assert "Werte aus dem Gedächtnis (nicht gelesen)" in text and "nicht für diese beiden Werte" in text and "keine unabhängige Prüfung" in text
+    assert "an ihre Daten anpassten" in text and "nicht für diese beiden Werte" in text and "keine unabhängige Prüfung" in text
     assert "Voreinstellung" not in text and "γ von" not in text                                  # ohne Bereiche im Ergebnis kein Bereichssatz
     r["g_bc"], r["g_ad"] = (0.3, 0.99), (1.02, 1.5)
     text = ev.verdict_exp4(r)[1]
@@ -90,7 +90,7 @@ def test_verdict_exp4_nennt_beide_zaehlungen():
 def test_verdict_exp5_urne_und_kapazitaet():
     r = {"prior": {"beide": 0, "n": 2001}, "intervalle": (900, 1891), "alpha_ks": list(range(51, 101))}
     kind, text = ev.verdict_exp5_urne(r)
-    assert "0 von 2 001 Priors" in text and "900 von 1 891 Intervallen" in text and "50 von 101 Werten" in text and "Suchtreffer" in text
+    assert "0 von 2 001 Priors" in text and "900 von 1 891 Intervallen" in text and "50 von 101 Werten" in text and "Kocher, Lahno und Trautmann" in text and "nie eine Vorliebe" in text
     kind, text = ev.verdict_exp5_kap({"zaehl": {"regel_ok": 1891, "alle": 1891, "innen": 884}})
     assert "13/30 ≈ 0,433" in text and "1 891 von 1 891" in text and "884 von 1 891" in text and "ausgedachter Kapazitätsfall" in text
 

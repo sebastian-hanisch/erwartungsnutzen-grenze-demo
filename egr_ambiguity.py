@@ -1,7 +1,7 @@
 """Ellsberg-Urne und Prior-Mengen in Brüchen: eine Wahrscheinlichkeit reicht nicht, Maxmin und α-Maxmin erklären das Wahlmuster.
 
-Urne (Ellsberg 1961, S. 653 bis 654; die Beschreibung stammt aus einem Quellenbericht über einen Scan, das Original ist hier nicht selbst geöffnet): 30 rote Kugeln, 60 schwarze oder gelbe Kugeln in unbekanntem Verhältnis; p_B = Anteil schwarz, 0 <= p_B <= 2/3.
-Wetten (Gewinn W bei Treffer): A = rot, B = schwarz, C = rot oder gelb, D = schwarz oder gelb. Bekanntes Muster nach Ellsberg (laut Quellenbericht, Häufigkeit nicht belegt): A vor B und D vor C.
+Urne (Ellsberg 1961, zitiert nach Gilboa/Marinacci, IGIER-Arbeitspapier 379, Abschnitt 2.3, dort mit anderen Farben): 30 rote Kugeln, 60 schwarze oder gelbe Kugeln in unbekanntem Verhältnis; p_B = Anteil schwarz, 0 <= p_B <= 2/3.
+Wetten (Gewinn W bei Treffer): A = rot, B = schwarz, C = rot oder gelb, D = schwarz oder gelb. Bekanntes Muster (so bei Gilboa/Marinacci): A vor B und D vor C.
 Gewinnwahrscheinlichkeit: A = 1/3, B = p_B, C = 1 - p_B, D = 2/3.
 
 Kapazitätsfall mit Spanne (ausgedacht): G (+200 bei hoher, -100 bei niedriger Nachfrage) gegen K (sicher +30), P(hoch) = p nur als Intervall [l, u] bekannt.

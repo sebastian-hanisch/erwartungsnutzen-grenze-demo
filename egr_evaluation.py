@@ -164,11 +164,10 @@ def verdict_exp3(r):
     else:
         modell = f"Ungleiches Rauschen: die Randsumme P(B) + P(C) ist {de(r['summe'], 3)}; mit Median-Null-Rauschen und gleicher Population ist 3/2 die Obergrenze."
     bc = f" Gemeinsam (B, C): {pct(r['sim_bc'], 1)} der simulierten Befragten" + (f" (Orthantformel bei gleichem Rauschen: höchstens {pct(r['orthant'], 1)})." if r["gleich"] else ".")
-    vergleich = (f" Beispielwerte aus einem Quellenbericht über Kahneman/Tversky 1979 (nicht im Original geprüft): 82 % und 83 % bei je N = 72, Summe 119/72 = {de(kt, 3)}, "
+    vergleich = (f" Angenommene Beispielwerte zum Vergleich: 82 % und 83 % bei je N = 72, Summe 119/72 = {de(kt, 3)}, "
                  f"{de(abstand, 1)} Standardfehler über 3/2 (Näherung unter der Annahme zweier unabhängiger Stichproben; bei denselben Personen sind die Anteile nicht unabhängig). "
                  f"In {r['ueber_kt']} von {ganzzahl(r['wiederholungen'])} Wiederholungen mit je {r['n']} simulierten Befragten erreicht die Summe diesen Wert. "
-                 f"Der Quellenbericht nennt außerdem 61 % mit demselben Weg in beiden Fragen; bei denselben 72 Personen wäre (B, C) mindestens {bruch(N.KT_SUMME - 1)} = {pct(float(N.KT_SUMME - 1), 1)} (P(B) + P(C) − 1), "
-                 "61 % passt also nicht zu diesem Paar, wenn mit dem häufigsten Weg (B, C) gemeint ist.")
+                 f"Antworten dieselben 72 Personen beide Fragen, zeigen mindestens {bruch(N.KT_SUMME - 1)} = {pct(float(N.KT_SUMME - 1), 1)} von ihnen das Muster (B, C) (P(B) + P(C) − 1).")
     schluss = " Muster zählen beweist erst etwas, wenn das Rauschen modelliert ist (Zähleinheit: simulierte Befragte; keine Messung an Menschen)."
     return "info", modell + bc + vergleich + schluss
 
@@ -202,7 +201,7 @@ def verdict_exp4(r):
         zusatz = "das ist die entgegengesetzte Verzerrung (γ < 1 gegen γ > 1)" if bc[1] < 1 < ad[0] else ("die Bereiche sind getrennt" if bc[1] < ad[0] else "die Bereiche überlappen")
         teil1 += f"(B, C) kommt bei γ von {de(bc[0], 2)} bis {de(bc[1], 2)} vor, (A, D) bei γ von {de(ad[0], 2)} bis {de(ad[1], 2)}: {zusatz}. "
     teil2 = (f"Das zweite Paar (Problem 3 und 4, „sicher, riskanter“) trifft in {r['sr']} Zellen zu, davon liegen {r['sr_in_bc']} in (B, C)-Zellen: dieselbe Familie, keine unabhängige Prüfung. ")
-    teil3 = ("α = 0,88 und γ = 0,61 sind Werte aus dem Gedächtnis (nicht gelesen) und stehen nur im Preset „Gewichtung (γ = 0,61)“; "
+    teil3 = ("α = 0,88 und γ = 0,61 sind die Werte, die Tversky und Kahneman 1992 an ihre Daten anpassten (zitiert nach Brandstätter u. a. 2006), und stehen nur im Preset „Gewichtung (γ = 0,61)“; "
              "die Zählungen gelten für das Parametergitter (γ 0,30 bis 1,50, α 0,50 bis 1,20), nicht für diese beiden Werte; ohne Referenzpunkt und ohne Verlustaversion.")
     return "info", teil1 + teil2 + teil3
 
@@ -236,8 +235,9 @@ def verdict_exp5_urne(r):
     erkl, alle = r["intervalle"]
     teil2 = (f"Maxmin über ein Intervall [l, u] erklärt beide Wahlen genau bei l < 1/3 < u ({erkl} von {ganzzahl(alle)} Intervallen im Raster k/90); "
              f"α-Maxmin über [0, 2/3] genau für α > 1/2 ({len(r['alpha_ks'])} von 101 Werten k/100). ")
-    teil3 = ("Das beweist nicht, dass Menschen Maxmin folgen: Maxmin sagt für jede Wette mit unbekannter Wahrscheinlichkeit Ambiguitätsaversion voraus, die Quellenlage zeigt das nicht allgemein "
-             "(Kocher u. a. 2018, nur über einen Suchtreffer gelesen).")
+    teil3 = ("Das beweist nicht, dass Menschen Maxmin folgen: Liegt die bekannte Vergleichswahrscheinlichkeit im Intervall, sagt Maxmin nie eine Vorliebe für die unbekannte voraus. "
+             "In Experimenten von Kocher, Lahno und Trautmann (Diskussionspapier 2015) war in vier Fällen (reiner Gewinn und reiner Verlust, je kleine und mittlere Wahrscheinlichkeit) eine Mehrheit nahezu "
+             "neutral; bei den deutlich Abweichenden überwog das Meiden der unbekannten Wette bei Gewinnen mit mittlerer und bei Verlusten mit kleiner Wahrscheinlichkeit, in den beiden anderen Fällen das Vorziehen.")
     return "info", teil1 + teil2 + teil3
 
 
@@ -306,7 +306,7 @@ def kernfrage_2(r2, r3):
         teil1 = f"Bei q = {q_text(r2['q'])} (gemeinsame Konsequenz stimmt oder q größer) gibt es kein Fenster"
     else:
         teil1 = f"Schon bei q = {q_text(r2['q'])} öffnet sich ein Fenster von {pct(float(r2['laenge']), 2)} der normierten Nutzenwerte"
-    teil2 = (f"; Antwortrauschen mit Median null erlaubt höchstens die Randsumme P(B) + P(C) = 3/2, bei gleichem symmetrischem Rauschen genau 1 "
+    teil2 = (f"; Antwortrauschen mit Median null erlaubt höchstens die Randsumme P(B) + P(C) = 3/2, bei gleichem, stetig verteiltem symmetrischem Rauschen genau 1 "
              f"(gerade eingestellt: {de(r3['summe'], 3)}).")
     return "info", teil1 + teil2
 

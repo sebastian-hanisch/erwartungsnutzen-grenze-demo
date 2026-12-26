@@ -1,7 +1,7 @@
 """Rangabhängiger Wert mit Gewichtungsfunktion (nur Gewichtung): Gegenprobe zur Frage, was ein Modell erklärt und was es verbietet.
 
 Ergebnisse absteigend sortiert, V(L) = Summe v(x_i) * [w(P_i) - w(P_(i-1))], P_i die Wahrscheinlichkeit, mindestens x_i zu erhalten; v(x) = (x - x_ref)^alpha mit x_ref dem schlechtesten
-Ergebnis des Betragssatzes, w(p) = p^g / (p^g + (1 - p)^g)^(1/g) (Form nach Tversky/Kahneman 1992; die Werte alpha = 0,88 und g = 0,61 sind Werte aus dem Gedächtnis, nicht gelesen).
+Ergebnis des Betragssatzes, w(p) = p^g / (p^g + (1 - p)^g)^(1/g) (Form nach Tversky/Kahneman 1992; alpha = 0,88 und g = 0,61 sind die dort angepassten Werte, zitiert nach Brandstätter u. a. 2006).
 Kein Referenzpunkt außer x_ref, keine Verlustaversion, keine Schätzung von Parametern.
 
 Rechenfalle (gemessen): die kumulierte Wahrscheinlichkeit der letzten Stufe kann in Gleitkomma 1 - 1e-16 statt 1 sein; w hat bei 1 für g < 1 eine unendlich steile Stelle.
@@ -11,7 +11,7 @@ import numpy as np
 
 from egr_allais import KT
 
-# Problem 3 und 4 (Common-Ratio-Struktur; Beträge und Wahrscheinlichkeiten laut Quellenbericht über Kahneman/Tversky 1979, im Original nicht geprüft): Wahrscheinlichkeiten in Hundertsteln
+# Problem 3 und 4 (Common-Ratio-Struktur; Beträge und Wahrscheinlichkeiten nach Kahneman/Tversky 1979, zitiert nach Brandstätter u. a. 2006): Wahrscheinlichkeiten in Hundertsteln
 P3_SICHER = [(3000, 100)]
 P3_RISKANT = [(4000, 80), (0, 20)]
 P4_RISKANT = [(4000, 20), (0, 80)]

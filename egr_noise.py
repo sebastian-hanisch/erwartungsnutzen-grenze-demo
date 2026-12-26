@@ -3,10 +3,9 @@
 Modell (eigene Annahme dieser Demo, nicht aus einer Quelle): Eine Befragte hat einen Nutzenvektor mit d = EU(B) - EU(A) = -(EU(C) - EU(D)) (die beiden Zeilen sind gespiegelt).
 Sie wählt B, wenn d + e1 > 0, und C, wenn -d + e2 > 0; e1, e2 sind Antwortfehler mit Median 0.
 Herleitung der Randsumme (hier, kein Quellenbefund): für d > 0 gilt P(B) <= 1 und P(C) = P(e2 > d) <= 1/2, für d < 0 spiegelbildlich, für d = 0 sind beide 1/2;
-also gilt je Person P(B) + P(C) <= 3/2, und nach Mittelung über eine Population mit gleichem Rauschen ebenso. Bei gleichem symmetrischem Rauschen in beiden Fragen ist die Summe genau 1.
+also gilt je Person P(B) + P(C) <= 3/2, und nach Mittelung über eine Population mit gleichem Rauschen ebenso. Bei gleichem, stetig verteiltem symmetrischem Rauschen in beiden Fragen ist die Summe genau 1.
 
-Die Beispielwerte „82 % wählen B, 83 % wählen C, je N = 72“ (Kahneman/Tversky 1979, Problem 1 und 2) stammen aus einem Quellenbericht und sind im Original NICHT geprüft
-(der Scan ließ sich hier nicht lesen); sie dienen nur als Größenordnung für die Randsumme."""
+Die Werte „82 % wählen B, 83 % wählen C, je N = 72“ sind angenommene Beispielwerte (in keiner gelesenen Arbeit belegt); sie dienen nur als Größenordnung für die Randsumme."""
 
 import math
 from fractions import Fraction as Fr
@@ -19,7 +18,7 @@ import egr_rngvec as V
 
 SCHRANKE = Fr(3, 2)
 KT_N = 72
-KT_PROZENT_B, KT_PROZENT_C = 82, 83                    # Prozentwerte laut Quellenbericht (nicht im Original geprüft)
+KT_PROZENT_B, KT_PROZENT_C = 82, 83                    # angenommene Beispielwerte
 KT_B = round(KT_PROZENT_B * KT_N / 100)                 # 59 Personen (0,82 * 72 = 59,04)
 KT_C = round(KT_PROZENT_C * KT_N / 100)                 # 60 Personen (0,83 * 72 = 59,76)
 KT_SUMME = Fr(KT_B + KT_C, KT_N)                        # 119/72

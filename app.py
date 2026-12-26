@@ -93,7 +93,7 @@ Wer unter Unsicherheit wählt, rechnet oft mit einem **Erwartungsnutzen**: eine 
 das **Allais-Paradoxon** (zwei Fragen mit gemeinsamer Konsequenz) und die **Ellsberg-Urne** (eine unbekannte Wahrscheinlichkeit). Die Unmöglichkeit ist eine **Rechnung in Brüchen**, keine Meinung; die Falle ist, aus dem Muster auf „Menschen irren“
 oder „Erwartungsnutzen ist widerlegt“ zu schließen.
 
-Das Beispiel ist ein **Modell**: die Beträge der Kapazitätsvariante (−100, 190 und 200 GE) sind **ausgedacht**, kein Fall. Zahlen über Menschen kommen nur als Beispielwerte aus einem Quellenbericht vor und sind keine eigene Messung.
+Das Beispiel ist ein **Modell**: die Beträge der Kapazitätsvariante (−100, 190 und 200 GE) sind **ausgedacht**, kein Fall. Zahlen über Menschen kommen nur als angenommene Beispielwerte vor und sind keine eigene Messung.
 Weiter unten: der Abschnitt **🔬 Experimente**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
@@ -141,7 +141,7 @@ SS = st.session_state
 st.markdown("## 🎯 Das Paar von Lotterien")
 st.caption(
     "Drei Ergebnisse x0 ≤ x1 ≤ x2 in Geldeinheiten (GE), Wahrscheinlichkeiten a (höchstes Ergebnis), b (niedrigstes Ergebnis) und c = 100 % − a − b. "
-    "Die Beträge der Kapazitätsvariante sind ausgedacht; die K/T-Beträge (0 / 2400 / 2500) mit 33 / 66 / 1 % sind die Struktur von Kahneman/Tversky 1979, Problem 1 und 2 (eine Variante des Allais-Beispiels mit kleineren Beträgen), nach einem Quellenbericht."
+    "Die Beträge der Kapazitätsvariante sind ausgedacht; die K/T-Beträge (0 / 2400 / 2500) mit 33 / 66 / 1 % sind die Beträge, mit denen Kahneman und Tversky 1979 diese Struktur zeigten (Problem 1 und 2, zitiert nach Folien von T. Sarver; eine Variante des Allais-Beispiels mit kleineren Beträgen)."
 )
 c1, c2, c3, c4, c5 = st.columns(5)
 c1.number_input("x0 (GE, niedrigstes)", *bounds("e1_x0"), key="e1_x0", step=10, help="Niedrigstes Ergebnis in GE.")
@@ -292,21 +292,21 @@ st.caption(
 r1, r2, r3 = st.columns(3)
 r1.slider("Mittelwert von t in der Population", *bounds("e3_tmean"), key="e3_tmean", step=0.005, help="Bei t* ≈ 0,97 (Schwelle der Struktur 33 / 66 / 1 %) ist d im Mittel 0.")
 r2.slider("Streuung von t in der Population", *bounds("e3_tsd"), key="e3_tsd", step=0.005, help="Standardabweichung der Nutzenwerte t der Befragten (0: alle gleich).")
-r3.slider("Befragte je Wiederholung n", *bounds("e3_n"), key="e3_n", help="Anzahl simulierter Befragter, die beide Fragen beantworten; Beispielwert aus dem Quellenbericht: 72.")
+r3.slider("Befragte je Wiederholung n", *bounds("e3_n"), key="e3_n", help="Anzahl simulierter Befragter, die beide Fragen beantworten; Beispielwert: 72.")
 s1, s2, s3 = st.columns(3)
 s1.select_slider("Rauschstärke s in Frage 1", C.E3_S, key="e3_s", help="Standardabweichung des Antwortfehlers in Einheiten der Nutzenspanne u(x2) − u(x0) = 1.")
-s2.select_slider("Verhältnis der Stärken (Frage 2 : Frage 1)", C.E3_RATIO, key="e3_ratio", help="1 heißt gleiches symmetrisches Rauschen in beiden Fragen, dann ist die Randsumme genau 1.")
+s2.select_slider("Verhältnis der Stärken (Frage 2 : Frage 1)", C.E3_RATIO, key="e3_ratio", help="1 heißt gleiches normalverteiltes Rauschen in beiden Fragen, dann ist die Randsumme genau 1.")
 s3.slider("Korrelation r der beiden Fehler", *bounds("e3_r"), key="e3_r", step=0.01, help="Wirkt auf die gemeinsame Häufigkeit (B, C), nicht auf die Randsumme.")
 q1, q2, q3, q4 = st.columns(4)
 q1.metric("P(B) (Rechnung)", ev.pct(e3["p_b"], 1))
 q2.metric("P(C) (Rechnung)", ev.pct(e3["p_c"], 1))
-q3.metric("P(B) + P(C)", ev.de(e3["summe"], 3), help="Schranke 3/2 bei Median-Null-Rauschen und gleicher Population; gleiches symmetrisches Rauschen gibt genau 1.")
+q3.metric("P(B) + P(C)", ev.de(e3["summe"], 3), help="Schranke 3/2 bei Median-Null-Rauschen und gleicher Population; gleiches, stetig verteiltes symmetrisches Rauschen gibt genau 1.")
 q4.metric("(B, C) gemeinsam (Simulation)", ev.pct(e3["sim_bc"], 1))
 w1, w2 = st.columns(2)
 w1.plotly_chart(build_randsumme(e3), width="stretch", key="chart_e3_summe")
 w2.plotly_chart(build_rand_balken(e3), width="stretch", key="chart_e3_balken")
 st.caption(
-    "Links: die Summe der Anteile B und C in 1000 Wiederholungen mit den Marken 1, 3/2 und 119/72 (Beispielwert: 82 % und 83 % bei je 72 Personen laut einem Quellenbericht über Kahneman/Tversky 1979, im Original nicht geprüft; 59 und 60 Personen, gerundet). "
+    "Links: die Summe der Anteile B und C in 1000 Wiederholungen mit den Marken 1, 3/2 und 119/72 (angenommene Beispielwerte: 82 % und 83 % bei je 72 Personen; 59 und 60 Personen, gerundet). "
     "Rechts: erwartete Anteile gegen die Simulation; die rote gestrichelte Marke (nur bei gleichem Rauschen) ist 1/4 + arcsin(r)/(2π), der größte Anteil von (B, C) über alle Nutzenwerte."
 )
 kind, text = ev.verdict_exp3(e3)
@@ -320,12 +320,12 @@ st.subheader("🔬 Experiment 4: Gewichtungsfunktion – erklären gegen prüfen
 st.caption(
     f"Zähleinheit: Parameterzellen (γ von 0,30 bis 1,50 in Schritten von 0,01 mal α von 0,50 bis 1,20 in Schritten von 0,05, zusammen {ev.S_ZELLEN}). "
     "Rangabhängiger Wert mit nur einer Gewichtungsfunktion w(p) (Form nach Tversky/Kahneman 1992), ohne Referenzpunkt und ohne Verlustaversion; keine Parameter wurden geschätzt. "
-    "Die Beträge (Problem 1 und 2) sind die oben gewählten; Problem 3 und 4 haben feste Beträge (4000 / 3000 / 0, Wahrscheinlichkeiten laut Quellenbericht, im Original nicht geprüft)."
+    "Die Beträge (Problem 1 und 2) sind die oben gewählten; Problem 3 und 4 haben feste Beträge (4000 / 3000 / 0; Beträge und Wahrscheinlichkeiten nach Kahneman/Tversky 1979, zitiert nach Brandstätter u. a. 2006)."
 )
 t1, t2, t3 = st.columns([1.4, 1, 1])
 t1.radio("Frage-Paar", C.E4_PAARE, key="e4_paar", help="Problem 1 und 2: gemeinsame Konsequenz (die Beträge von oben). Problem 3 und 4: gemeinsamer Faktor (feste Beträge).")
-t2.slider("γ (Gewichtung)", *bounds("e4_gamma"), key="e4_gamma", step=0.01, help="γ < 1: kleine Wahrscheinlichkeiten werden überbewertet, große unterbewertet, wobei der Wechsel von γ abhängt (bei γ = 0,61 bei etwa 0,34); γ > 1 verzerrt umgekehrt; γ = 1 ist keine Verzerrung. Der Regler steht bei 1; 0,61 ist ein Wert aus dem Gedächtnis (Preset „Gewichtung (γ = 0,61)“).")
-t3.slider("α (Wert)", *bounds("e4_alpha"), key="e4_alpha", step=0.01, help="Krümmung des Werts v(x) = (x − x0)^α. Der Regler steht bei 1; 0,88 ist ein Wert aus dem Gedächtnis (Preset „Gewichtung (γ = 0,61)“).")
+t2.slider("γ (Gewichtung)", *bounds("e4_gamma"), key="e4_gamma", step=0.01, help="γ < 1: kleine Wahrscheinlichkeiten werden überbewertet, große unterbewertet, wobei der Wechsel von γ abhängt (bei γ = 0,61 bei etwa 0,34); γ > 1 verzerrt umgekehrt; γ = 1 ist keine Verzerrung. Der Regler steht bei 1; 0,61 ist der Wert, den Tversky und Kahneman 1992 an ihre Daten anpassten (Preset „Gewichtung (γ = 0,61)“).")
+t3.slider("α (Wert)", *bounds("e4_alpha"), key="e4_alpha", step=0.01, help="Krümmung des Werts v(x) = (x − x0)^α. Der Regler steht bei 1; 0,88 ist der Wert, den Tversky und Kahneman 1992 an ihre Daten anpassten (Preset „Gewichtung (γ = 0,61)“).")
 if SS["e4_paar"] == C.E4_PAARE[0]:
     u1, u2, u3, u4, u5 = st.columns(5)
     u1.metric("V(A)", ev.de(e4["werte"][0], 1))
@@ -364,8 +364,8 @@ st.markdown("---")
 
 st.subheader("🔬 Experiment 5: Ellsberg – eine Wahrscheinlichkeit reicht nicht")
 st.caption(
-    "Zähleinheit: Priors (2001 Werte p_B = k/3000) und Intervalle (Raster). Urne nach Ellsberg 1961 (laut Quellenbericht; das Original ist hier nicht geöffnet): 30 rote Kugeln, 60 schwarze oder gelbe in unbekanntem Verhältnis, "
-    "p_B der Anteil schwarz zwischen 0 und 2/3. Wetten (Gewinn W bei Treffer): A rot, B schwarz, C rot oder gelb, D schwarz oder gelb. Bekanntes Muster: A vor B und D vor C (nach dem Quellenbericht; eine Häufigkeit dafür ist hier nicht belegt). "
+    "Zähleinheit: Priors (2001 Werte p_B = k/3000) und Intervalle (Raster). Urne nach Ellsberg 1961 (zitiert nach Gilboa/Marinacci 2011, Abschnitt 2.3, dort mit anderen Farben): 30 rote Kugeln, 60 schwarze oder gelbe in unbekanntem Verhältnis, "
+    "p_B der Anteil schwarz zwischen 0 und 2/3. Wetten (Gewinn W bei Treffer): A rot, B schwarz, C rot oder gelb, D schwarz oder gelb. Bekanntes Muster: A vor B und D vor C (so bei Gilboa/Marinacci; einen Anteil der Befragten nennt diese Demo nicht). "
     "Kapazitätsfall mit Spanne: ausgedacht, G (+200 bei hoher, −100 bei niedriger Nachfrage) gegen K (sicher +30), P(hoch) nur als Intervall bekannt."
 )
 wahl = st.radio("Wetten", C.E5_WAHL, key="e5_wahl", horizontal=True, help="Die Urne oder der ausgedachte Kapazitätsfall mit unbekannter Wahrscheinlichkeit.")
@@ -434,8 +434,8 @@ st.markdown(
 |---|---|
 | **Gemeinsame Konsequenz** (q = 1 − c, drei Ergebnisse) | Schon ein Prozentpunkt weniger (q = 33 % statt 34 %) öffnet ein Fenster von 1/34 der normierten Nutzenwerte; bei q = 35 % gibt es keins. Der Satz „kein Nutzenvektor erklärt (B, C)“ gilt also nur für q ≥ 1 − c (Experiment 2). Bleibt die gemeinsame Konsequenz erhalten (q = 1 − c), gilt er für jede Struktur mit a + b + c = 1. Ob Befragte die Zahlen so genau lesen, ist nicht gemessen. |
 | **Muster zählen** | Die Algebra sagt nichts über die Häufigkeit. Mit Median-Null-Rauschen und gleicher Population ist die Randsumme höchstens 3/2; das gemeinsame Muster (B, C) hat bei gleichem unabhängigem Rauschen in beiden Fragen höchstens 1/4, bei stark korreliertem bis nahe 1/2 und bei ungleicher Streuung auch darüber (Schnellstart-Preset „Rauschen (je 72 Personen)“: 72 Befragte je Wiederholung, Rauschen in Frage 2 zehnmal so stark wie in Frage 1, Streuung von t 0,005: 37,2 %): diese Schranke hängt an der Unabhängigkeit und an gleicher Streuung, die Randsumme nicht (Experiment 3). |
-| **Ein Modell, das es erklärt** | Die Gewichtungsfunktion erklärt (B, C) bei γ < 1 und in anderen Zellen bei der entgegengesetzten Verzerrung (γ > 1) das Gegenteil (A, D); ihr Inhalt ist das Vorzeichen von γ − 1. Die Zählung gilt für das Gitter der Zellen, nicht für die Gedächtniswerte α = 0,88 und γ = 0,61. Das zweite Paar ist dieselbe Familie, keine unabhängige Prüfung (Experiment 4). |
-| **Maxmin über Priors** | Maxmin erklärt die Ellsberg-Wahlen, sagt aber für jede Wette mit unbekannter Wahrscheinlichkeit Ambiguitätsaversion voraus; die Quellenlage zeigt das nicht allgemein (Experiment 5). |
+| **Ein Modell, das es erklärt** | Die Gewichtungsfunktion erklärt (B, C) bei γ < 1 und in anderen Zellen bei der entgegengesetzten Verzerrung (γ > 1) das Gegenteil (A, D); ihr Inhalt ist das Vorzeichen von γ − 1. Die Zählung gilt für das Gitter der Zellen, nicht für die angepassten Werte α = 0,88 und γ = 0,61. Das zweite Paar ist dieselbe Familie, keine unabhängige Prüfung (Experiment 4). |
+| **Maxmin über Priors** | Maxmin erklärt die Ellsberg-Wahlen, sagt aber, wenn die bekannte Vergleichswahrscheinlichkeit im Intervall liegt, nie eine Vorliebe für die unbekannte Wette voraus; die Experimente von Kocher, Lahno und Trautmann zeigen neben dem Meiden auch das Vorziehen (Experiment 5). |
 | **Anderes Risikomaß** | Der CVaR der Gewinne erklärt das Muster in keinem Niveau ohne Gleichstand; in den 660 Niveaus ε ≤ 0,66 ist er in Frage 2 indifferent (beide Lotterien haben mindestens 66 % Masse auf dem schlechtesten Ergebnis; ein 661. Gleichstandsniveau steht im Expander von Experiment 4), widerspricht dem Muster also nicht, erklärt es aber auch nicht. Gemessen nur für diese Definition und diese Lotterien. |
 """
 )
@@ -498,7 +498,7 @@ $$t(\rho) = \frac{1 - e^{-(x_1 - x_0)/\rho}}{1 - e^{-(x_2 - x_0)/\rho}}; \qquad 
 
 **Antwortrauschen.** Befragte wählen $B$, wenn $d + e_1 > 0$, und $C$, wenn $-d + e_2 > 0$. Für $d > 0$ gilt $P(B) \le 1$ und $P(C) = P(e_2 > d) \le \tfrac12$, für $d < 0$ spiegelbildlich; also
 
-$$P(B) + P(C) \le \tfrac32 \quad\text{(Median 0, gleiche Population)}, \qquad P(B) + P(C) = 1 \quad\text{(gleiches symmetrisches Rauschen)} .$$
+$$P(B) + P(C) \le \tfrac32 \quad\text{(Median 0, gleiche Population)}, \qquad P(B) + P(C) = 1 \quad\text{(gleiches, stetig verteiltes symmetrisches Rauschen)} .$$
 
 Bei gleichem Probit-Rauschen und Korrelation $r$ ist der größte Anteil von (B, C) über $d$ gleich $\tfrac14 + \frac{\arcsin r}{2\pi}$.
 
@@ -510,9 +510,9 @@ Ein Gleichstand der beiden Werte (Abstand höchstens $10^{-12}$) zählt im Gitte
 
 **Ellsberg.** Urne mit 30 roten und 60 schwarzen oder gelben Kugeln in unbekanntem Verhältnis. Gewinnwahrscheinlichkeiten $A = \tfrac13$, $B = p_B$, $C = 1 - p_B$, $D = \tfrac23$ mit $0 \le p_B \le \tfrac23$. Dann ist $A \succ B \iff p_B < \tfrac13$ und $D \succ C \iff p_B > \tfrac13$: kein einzelner Prior erklärt beide. Maxmin über $[l, u]$ erklärt beide genau bei $l < \tfrac13 < u$; $\alpha$-Maxmin über $[0, \tfrac23]$ genau bei $\alpha > \tfrac12$.
 
-**Annahmen und Grenzen.** Drei Ergebnisse, gemeinsame Konsequenz; Rauschen mit Median 0 und gleicher Population, die Fehler hängen nicht vom Nutzenwert $d$ ab (eigene Modellannahme); die Parameter $\alpha = 0{,}88$ und $\gamma = 0{,}61$ sind Werte aus dem Gedächtnis (nicht gelesen), die Zählungen gelten für das Parametergitter, nicht für diese beiden Werte. Keine Messung an Menschen.
+**Annahmen und Grenzen.** Drei Ergebnisse, gemeinsame Konsequenz; Rauschen mit Median 0 und gleicher Population, die Fehler hängen nicht vom Nutzenwert $d$ ab (eigene Modellannahme); die Parameter $\alpha = 0{,}88$ und $\gamma = 0{,}61$ sind die Werte, die Tversky und Kahneman (1992) an ihre Daten anpassten (zitiert nach Brandstätter u. a. 2006), die Zählungen gelten für das Parametergitter, nicht für diese beiden Werte. Keine Messung an Menschen.
 
-**Literatur** (nur so zitiert, wie gelesen oder berichtet): Kahneman/Tversky 1979, Econometrica 47(2), 263–291, die Zahlen von Problem 1 bis 4 nach einem Quellenbericht, im Original nicht geprüft (Scan nicht lesbar); Ellsberg 1961, Quarterly Journal of Economics 75(4), 643–669, S. 653–654 nach einem Quellenbericht; Tversky/Kahneman 1992 nur aus dem Gedächtnis (Form von $w$).
+**Literatur.** Gelesen: R. A. Briggs, *Normative Theories of Rational Choice: Expected Utility*, Stanford Encyclopedia of Philosophy, Abschnitt 3.2.2 (Allais und Ellsberg); T. Sarver, Folien *Puzzles and Paradoxes for Expected Utility* (Duke University; die beiden Fragen mit 0 / 2400 / 2500) und *Responses to Puzzles*; Brandstätter, Gigerenzer, Hertwig (2006), Psychological Review 113, 409–432 (Problem 3 und 4; Gewichtungsfunktion und Parameter von 1992); Peters u. a. (2020), arXiv:2005.00056 (Form von $w$); Gilboa, Marinacci, *Ambiguity and the Bayesian Paradigm*, IGIER-Arbeitspapier 379 (Ellsberg-Urne, Maxmin); Kocher, Lahno, Trautmann, *Ambiguity aversion is the exception*, Münchner Diskussionspapier 2015-2. Nicht selbst gelesen und nur danach zitiert: Allais (1953), Ellsberg (1961), Gilboa und Schmeidler (1989), Kahneman und Tversky (1979), Tversky und Kahneman (1992).
         """
     )
 

@@ -170,7 +170,7 @@ def test_ueberschreitung_exakt_gegen_scipy_binom_und_handwerte():
     assert wert == pytest.approx(0.0188, abs=5e-5) and p1 == pytest.approx(0.75, abs=1e-9)
 
 
-def test_kt_beispielwerte_aus_dem_quellenbericht_rechnen_sich(kap):
+def test_beispielwerte_82_83_rechnen_sich(kap):
     assert (N.KT_B, N.KT_C) == (59, 60) and N.KT_SUMME == Fr(119, 72)
     assert N.KT_SUMME - N.SCHRANKE == Fr(11, 72) and N.KT_SUMME - 1 == Fr(47, 72)
     se = N.standardfehler_summe(72, 59, 60)
